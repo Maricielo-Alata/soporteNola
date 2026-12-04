@@ -1,0 +1,12 @@
+# Tema base oscuro: gris carbón con acento índigo (estilo del tablero de indicadores).
+# backgroundColor es el fondo de las celdas de las tablas: el mismo de las tarjetas de gráficos;
+# el fondo general de la página (más oscuro) lo fija el CSS de app.py.
+[theme]
+base = "dark"
+primaryColor = "#6366f1"
+backgroundColor = "#15161b"
+secondaryBackgroundColor = "#1c1e25"
+textColor = "#E5E7EB"
+font = "sans serif"
+dataframeHeaderBackgroundColor = "#1d1f27"
+dataframeBorderColor = "#2a2d38"
