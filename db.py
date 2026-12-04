@@ -170,6 +170,17 @@ def save_atenciones(edited: pd.DataFrame, ids_originales: list[int]):
     return {"guardadas": len(rows) - omitidas, "omitidas": omitidas, "fechas": [r[3] for r in nuevas]}
 
 
+def eliminar_atencion(id_: int):
+    with conn() as c:
+        c.execute("DELETE FROM atenciones WHERE id=?", (int(id_),))
+
+
+def eliminar_cliente(nombre: str):
+    """Quita el cliente del diccionario. Sus atenciones registradas se conservan."""
+    with conn() as c:
+        c.execute("DELETE FROM clientes WHERE nombre=?", (nombre,))
+
+
 def upsert_ticket(t: dict) -> str:
     """Usado por la integración Zendesk. Respeta horas/observación ya editadas."""
     with conn() as c:
